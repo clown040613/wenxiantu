@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f0e9dc">
+  <meta name="description" content="问仙途 —— 一款凡人流修仙模拟游戏。打坐吐纳、炼丹破境、山门历练、斗法寻缘。">
+  <title>问仙途 · 凡人流修仙模拟</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='6' width='52' height='52' rx='10' fill='%23b34733'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23f7e6c7' font-family='KaiTi,STKaiti,serif'%3E仙%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <a class="brand" href="#" id="brand-home" aria-label="问仙途">
+        <span class="brand-seal" aria-hidden="true"><span>问仙</span></span>
+        <span class="brand-copy">
+          <span class="brand-title">问仙途</span>
+          <span class="brand-sub">凡人流 · 修仙模拟</span>
+        </span>
+      </a>
+
+      <div class="top-res" aria-label="修行资源">
+        <div class="res-chip" title="灵石">
+          <span class="res-glyph" aria-hidden="true">晶</span>
+          <span class="res-name">灵石</span>
+          <b id="res-stones">0</b>
+        </div>
+        <div class="res-chip res-chip--days" title="道历">
+          <span class="res-glyph" aria-hidden="true">历</span>
+          <span class="res-name">道历</span>
+          <b id="res-days">第 0 日</b>
+        </div>
+        <div class="res-chip res-chip--life" title="寿元">
+          <span class="res-glyph" aria-hidden="true">寿</span>
+          <span class="res-name">寿元</span>
+          <b id="res-life">16 / 120 载</b>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button class="round-btn" id="btn-sound" type="button" title="音效开关" aria-label="音效开关" aria-pressed="true">音</button>
+        <button class="round-btn" id="btn-settings" type="button" title="天机卷 · 设置与存档" aria-label="天机卷">卷</button>
+      </div>
+    </header>
+
+    <main class="shell">
+      <aside class="char-card" id="char-card" aria-label="道牌">
+        <div class="char-head">
+          <div class="char-avatar" aria-hidden="true"><span id="char-glyph">道</span></div>
+          <div class="char-id">
+            <div class="char-name" id="char-name">无名散修</div>
+            <div class="char-origin" id="char-origin">尚未踏入仙途</div>
+          </div>
+          <div class="char-seal" aria-hidden="true">问道</div>
+        </div>
+
+        <div class="realm-block">
+          <div class="realm-line">
+            <span id="char-realm">—</span>
+            <span class="power-chip" id="char-power">战力 0</span>
+          </div>
+          <div class="realm-caption" id="char-realm-sub">问道长生，自此而始</div>
+        </div>
+
+        <div class="cult-wrap">
+          <div class="bar-head"><span>修为</span><span id="char-cult-num">0 / 0</span></div>
+          <div class="bar cult-bar" role="progressbar" aria-label="修为" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="bar-fill" id="char-cult-fill"></div>
+          </div>
+          <div class="rate-line"><span class="pulse-dot" aria-hidden="true"></span><span id="char-rate">每息 +0 修为</span></div>
+        </div>
+
+        <button class="btn-break" id="btn-break" type="button" disabled>修为未满</button>
+
+        <div class="vital-row">
+          <span>气血</span>
+          <div class="bar hp-bar" role="progressbar" aria-label="气血" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="bar-fill" id="char-hp-fill"></div></div>
+          <b id="char-hp-num">0 / 0</b>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-cell"><span>攻击</span><b id="stat-atk">0</b></div>
+          <div class="stat-cell"><span>防御</span><b id="stat-def">0</b></div>
+          <div class="stat-cell"><span>真气</span><b id="stat-qi">0</b></div>
+          <div class="stat-cell"><span>悟性</span><b id="stat-comp">8</b></div>
+          <div class="stat-cell"><span>机缘</span><b id="stat-luck">10</b></div>
+          <div class="stat-cell"><span>暴击</span><b id="stat-crit">5%</b></div>
+        </div>
+
+        <div class="life-row">
+          <span>寿元</span>
+          <div class="bar life-bar" role="progressbar" aria-label="寿元" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="bar-fill" id="char-life-fill"></div></div>
+          <b id="char-life-num">16 / 120 载</b>
+        </div>
+
+        <div class="char-foot">
+          <span id="char-days">道历 · 第 0 日</span>
+          <span id="char-save">天机未录</span>
+        </div>
+      </aside>
+
+      <section class="stage" aria-label="修行">
+        <nav class="tabs" id="tabs" role="tablist" aria-label="修行栏目">
+          <button class="tab is-active" type="button" role="tab" data-tab="home" aria-selected="true" aria-controls="panel-home">
+            <span class="tab-seal" aria-hidden="true">修</span><span>洞府</span>
+          </button>
+          <button class="tab" type="button" role="tab" data-tab="explore" aria-selected="false" aria-controls="panel-explore">
+            <span class="tab-seal" aria-hidden="true">游</span><span>历练</span>
+          </button>
+          <button class="tab" type="button" role="tab" data-tab="alchemy" aria-selected="false" aria-controls="panel-alchemy">
+            <span class="tab-seal" aria-hidden="true">丹</span><span>丹房</span>
+          </button>
+          <button class="tab" type="button" role="tab" data-tab="skills" aria-selected="false" aria-controls="panel-skills">
+            <span class="tab-seal" aria-hidden="true">法</span><span>功法</span>
+          </button>
+          <button class="tab" type="button" role="tab" data-tab="market" aria-selected="false" aria-controls="panel-market">
+            <span class="tab-seal" aria-hidden="true">市</span><span>坊市</span>
+          </button>
+          <button class="tab" type="button" role="tab" data-tab="bag" aria-selected="false" aria-controls="panel-bag">
+            <span class="tab-seal" aria-hidden="true">囊</span><span>行囊</span>
+          </button>
+        </nav>
+
+        <div class="panels">
+          <section class="panel" id="panel-home" data-panel="home" role="tabpanel" aria-label="洞府">
+            <div class="hero" id="hero">
+              <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+              <div class="hero-poem">
+                <div class="hero-kicker">青冥山 · 问仙洞府</div>
+                <h1>山中无甲子</h1>
+                <p>心斋坐忘，一息一春秋。</p>
+                <p class="hero-poem-sub">万念归于一念，方知天地宽阔。</p>
+              </div>
+
+              <div class="orbit" id="hero-orbit" aria-hidden="true">
+                <div class="orbit-halo"></div>
+                <div class="orbit-ring ring-outer"></div>
+                <div class="orbit-ring ring-mid"></div>
+                <div class="orbit-ring ring-inner"></div>
+                <div class="orbit-bagua">
+                  <span style="--i:0">乾</span><span style="--i:1">兑</span><span style="--i:2">离</span><span style="--i:3">震</span>
+                  <span style="--i:4">巽</span><span style="--i:5">坎</span><span style="--i:6">艮</span><span style="--i:7">坤</span>
+                </div>
+                <div class="orbit-core"><span>道</span></div>
+              </div>
+
+              <div class="hero-hud">
+                <div class="hero-status">
+                  <span class="hero-label">当前境界</span>
+                  <strong id="hero-realm">—</strong>
+                  <span id="hero-rate">每息 +0 修为</span>
+                </div>
+                <div class="hero-actions">
+                  <button class="btn-breathe" id="btn-breathe" type="button">
+                    <span>吐纳</span>
+                    <small>引气入体<b id="breathe-gain">+0 修为</b></small>
+                  </button>
+                  <button class="btn-rest" id="btn-rest" type="button">
+                    <span>调息疗伤</span>
+                    <small>2 日 · 回复 35% 气血</small>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="guide-grid">
+              <article class="guide-card">
+                <div class="guide-top"><span class="guide-seal" aria-hidden="true">息</span><h3>吐纳打坐</h3></div>
+                <p>灵气自行运转，修为每息增长。点击「吐纳」可加快周天运转；修为圆满后，在左侧冲击境界。</p>
+                <button class="guide-link" type="button" data-goto="home">安心打坐 <span aria-hidden="true">→</span></button>
+              </article>
+              <article class="guide-card">
+                <div class="guide-top"><span class="guide-seal" aria-hidden="true">剑</span><h3>山门历练</h3></div>
+                <p>走出洞府，与妖兽斗法。采灵材、得法宝、遇奇缘，每一次出发都可能改写道途。</p>
+                <button class="guide-link" type="button" data-goto="explore">前往历练 <span aria-hidden="true">→</span></button>
+              </article>
+              <article class="guide-card">
+                <div class="guide-top"><span class="guide-seal" aria-hidden="true">丹</span><h3>炼丹破境</h3></div>
+                <p>灵材入炉，炼成丹药。大境界瓶颈处，一粒破境丹可助你叩开天门；丹成与否，亦看机缘。</p>
+                <button class="guide-link" type="button" data-goto="alchemy">查看丹房 <span aria-hidden="true">→</span></button>
+              </article>
+            </div>
+
+            <div class="home-tip">
+              <div class="home-tip-label"><span aria-hidden="true">☯</span> 道童寄语</div>
+              <p id="home-tip-text">道友初来，且先静心吐纳。点击左侧「吐纳」或按空格键，可引灵气入体。</p>
+            </div>
+          </section>
+
+          <section class="panel" id="panel-explore" data-panel="explore" role="tabpanel" aria-label="历练" hidden></section>
+          <section class="panel" id="panel-alchemy" data-panel="alchemy" role="tabpanel" aria-label="丹房" hidden></section>
+          <section class="panel" id="panel-skills" data-panel="skills" role="tabpanel" aria-label="功法" hidden></section>
+          <section class="panel" id="panel-market" data-panel="market" role="tabpanel" aria-label="坊市" hidden></section>
+          <section class="panel" id="panel-bag" data-panel="bag" role="tabpanel" aria-label="行囊" hidden></section>
+        </div>
+      </section>
+
+      <aside class="log-card" aria-label="天机录">
+        <div class="log-head">
+          <div>
+            <div class="log-kicker">山门见闻</div>
+            <h2>天机录</h2>
+          </div>
+          <div class="log-seal" aria-hidden="true">录</div>
+        </div>
+        <div class="log-list" id="log-list" aria-live="polite"></div>
+        <div class="log-foot">天机自记 · 最新在上</div>
+      </aside>
+    </main>
+
+    <footer class="foot">
+      <span>问仙途 · 一念凡尘，一念长生</span>
+      <span class="foot-dot" aria-hidden="true">◆</span>
+      <span>进度自动保存于本机</span>
+    </footer>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="false"></div>
+  <input type="file" id="import-file" accept="application/json,.json" hidden>
+
+  <script src="game-data.js"></script>
+  <script src="game-world.js"></script>
+  <script src="game-core.js"></script>
+  <script src="game-ui.js"></script>
+  <script src="game-modals.js"></script>
+  <script src="game-battle.js"></script>
+  <script src="game-main.js"></script>
+</body>
+</html>
